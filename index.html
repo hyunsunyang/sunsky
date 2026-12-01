@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>썬스카이 | 스카이차 전문 · 수원 경기 고소작업차</title>
+<title>썬스카이 | 스카이차 전문 · 전 지역 고소작업차</title>
 <meta name="description" content="스카이차 전문 썬스카이. 외벽 작업, 유리창 설치, 터널·공사 현장, 간판·전기 작업. 문의 010-5265-1883">
 <meta property="og:title" content="썬스카이 | 스카이차 전문">
-<meta property="og:description" content="수원·경기 지역 스카이차 · 고소작업차. 요금은 전화 문의 010-5265-1883">
+<meta property="og:description" content="전 지역 스카이차 · 고소작업차. 요금은 전화 문의 010-5265-1883">
 <meta property="og:image" content="images/work-01.jpg">
 <style>
 :root{--navy:#0b2545;--blue:#1565c0;--sky:#e8f1fb;--orange:#ff7a00;--text:#1b2733;--gray:#5f6b7a}
@@ -53,8 +53,14 @@ footer{background:#08182e;color:#9fb0c6;text-align:center;padding:26px 16px;font
 .fixed a{flex:1;text-align:center;padding:16px 8px;font-weight:700;font-size:17px}
 .fixed .c{background:var(--orange);color:#fff;flex:2}
 .fixed .i{color:var(--navy)}
-#lb{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:12px}
-#lb img{max-width:100%;max-height:100%;border-radius:8px}
+#lb{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);align-items:center;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .15s}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:30px;cursor:pointer;border-radius:8px}
+#lb .prev{left:8px}
+#lb .next{right:8px}
+#lb .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:24px;cursor:pointer}
+#lb .cnt{position:absolute;top:20px;left:0;right:0;text-align:center;color:#fff;font-size:15px;pointer-events:none}
+@media(max-width:699px){#lb .nav{width:40px;height:52px;font-size:24px;opacity:.7}}
 @media(min-width:700px){.hero h1{font-size:42px}.cards{grid-template-columns:repeat(4,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}body{padding-bottom:0}.fixed{display:none}}
 </style>
 </head>
@@ -74,7 +80,7 @@ footer{background:#08182e;color:#9fb0c6;text-align:center;padding:26px 16px;font
 
 <div class="hero" id="top">
   <div class="in">
-    <small>수원 · 경기 전 지역</small>
+    <small>전 지역 가능</small>
     <h1>스카이차 전문<br>썬스카이</h1>
     <p>외벽부터 유리창, 터널 공사 현장까지.<br>높은 곳 작업은 안전하게 맡겨 주세요.</p>
     <div class="btns">
@@ -117,29 +123,83 @@ footer{background:#08182e;color:#9fb0c6;text-align:center;padding:26px 16px;font
   <ul class="info">
     <li><b>전화</b><a href="tel:01052651883"><u>010-5265-1883</u></a></li>
     <li><b>인스타그램</b><a href="https://instagram.com/sunsky1883" target="_blank" rel="noopener"><u>@sunsky1883</u></a></li>
-    <li><b>작업 지역</b><span>수원 중심, 경기 전 지역 (먼 지역도 문의 가능)</span></li>
+    <li><b>작업 지역</b><span>전 지역 가능</span></li>
   </ul>
 </section>
 
-<footer>© 썬스카이 · sunsky.co.kr</footer>
+<footer>© 썬스카이</footer>
 
 <div class="fixed">
   <a class="c" href="tel:01052651883">📞 전화 문의</a>
   <a class="i" href="https://instagram.com/sunsky1883" target="_blank" rel="noopener">인스타그램</a>
 </div>
 
-<div id="lb" onclick="this.style.display='none'"><img alt="현장 사진 크게 보기"></div>
+<div id="lb">
+  <div class="cnt" id="cnt"></div>
+  <button class="close" id="lbClose" aria-label="닫기">✕</button>
+  <button class="nav prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="현장 사진 크게 보기" draggable="false">
+  <button class="nav next" id="lbNext" aria-label="다음 사진">›</button>
+</div>
 
 <script>
 // 사진 파일명: images/work-01.jpg ~ work-30.jpg (없는 번호는 자동으로 숨김)
 var COUNT=30, g=document.getElementById('g'), lb=document.getElementById('lb');
+var lbImg=document.getElementById('lbImg'), cnt=document.getElementById('cnt');
+var list=[], cur=0, isOpen=false;
+
 for(var i=1;i<=COUNT;i++){
   var n=(i<10?'0':'')+i, im=new Image();
   im.src='images/work-'+n+'.jpg'; im.alt='썬스카이 스카이차 작업 현장 '+i; im.loading='lazy';
   im.onerror=function(){this.remove()};
-  im.onclick=function(){lb.querySelector('img').src=this.src;lb.style.display='flex'};
+  im.onclick=function(){openLb(Array.prototype.indexOf.call(g.children,this))};
   g.appendChild(im);
 }
+
+function show(i){
+  cur=(i+list.length)%list.length;
+  lbImg.src=list[cur].src;
+  cnt.textContent=(cur+1)+' / '+list.length;
+}
+function openLb(i){
+  list=Array.prototype.slice.call(g.children);
+  if(!list.length) return;
+  show(i);
+  lb.style.display='flex';
+  document.body.style.overflow='hidden';
+  if(!isOpen){ history.pushState({lb:1},''); isOpen=true; }
+}
+function hideLb(){
+  lb.style.display='none';
+  document.body.style.overflow='';
+  isOpen=false;
+}
+function closeLb(){
+  // 뒤로가기와 동일하게 처리: 사이트를 벗어나지 않고 메인 화면으로 돌아옴
+  if(isOpen){ history.back(); } else { hideLb(); }
+}
+window.addEventListener('popstate',function(){ if(isOpen) hideLb(); });
+
+document.getElementById('lbPrev').onclick=function(e){e.stopPropagation();show(cur-1)};
+document.getElementById('lbNext').onclick=function(e){e.stopPropagation();show(cur+1)};
+document.getElementById('lbClose').onclick=function(e){e.stopPropagation();closeLb()};
+lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+
+// 좌우로 밀어서 넘기기
+var sx=0, sy=0;
+lb.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+lb.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ show(dx<0?cur+1:cur-1); }
+},{passive:true});
+
+// 키보드 (컴퓨터)
+document.addEventListener('keydown',function(e){
+  if(!isOpen) return;
+  if(e.key==='ArrowLeft') show(cur-1);
+  else if(e.key==='ArrowRight') show(cur+1);
+  else if(e.key==='Escape') closeLb();
+});
 </script>
 </body>
 </html>
