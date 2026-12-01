@@ -49,6 +49,24 @@ section .sub{color:var(--gray);margin-bottom:22px}
 .info li{padding:14px 0;border-bottom:1px solid #e3e8ee;display:flex;gap:12px}
 .info b{min-width:76px;color:var(--navy)}
 footer{background:#08182e;color:#9fb0c6;text-align:center;padding:26px 16px;font-size:13px}
+.what .lead{font-size:17px;margin-bottom:18px}
+.what .lead b{color:var(--blue)}
+.illu{background:var(--sky);border-radius:16px;padding:10px;margin-bottom:22px}
+.illu svg{width:100%;height:auto;display:block}
+.illu svg text{font-family:inherit;font-size:12px;font-weight:700;fill:#0b2545}
+.why{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:26px}
+.why div{display:flex;gap:12px;align-items:flex-start;background:#f6f9fd;border-radius:12px;padding:14px}
+.why .e{font-size:26px;line-height:1}
+.why h4{font-size:16px;color:var(--navy);margin-bottom:2px}
+.why p{font-size:14px;color:var(--gray)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;background:#fff;border:2px solid var(--sky);border-radius:14px;padding:16px 12px 14px;text-align:center}
+.steps li::before{content:counter(s);position:absolute;top:-11px;left:12px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;font-size:14px;font-weight:800;line-height:24px}
+.steps .e{font-size:30px;display:block;margin-bottom:4px}
+.steps b{display:block;font-size:15px;color:var(--navy)}
+.steps span.d{font-size:13px;color:var(--gray)}
+.tip{margin-top:18px;background:#fff7ec;border-left:4px solid var(--orange);border-radius:8px;padding:12px 14px;font-size:14px}
+@media(min-width:700px){.why{grid-template-columns:1fr 1fr 1fr}.steps{grid-template-columns:repeat(4,1fr)}}
 .fixed{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
 .fixed a{flex:1;text-align:center;padding:16px 8px;font-weight:700;font-size:17px}
 .fixed .c{background:var(--orange);color:#fff;flex:2}
@@ -69,6 +87,7 @@ footer{background:#08182e;color:#9fb0c6;text-align:center;padding:26px 16px;font
 <header>
   <a href="#top" class="logo">썬<span>스카이</span></a>
   <nav>
+    <a href="#about">소개</a>
     <a href="#service">서비스</a>
     <a href="#gallery">현장</a>
     <a href="#contact">연락처</a>
@@ -89,6 +108,76 @@ footer{background:#08182e;color:#9fb0c6;text-align:center;padding:26px 16px;font
     </div>
   </div>
 </div>
+
+<section class="what" id="about">
+  <h2>스카이차, 어떤 차인가요?</h2>
+  <p class="sub">처음 들어보셔도 괜찮아요. 쉽게 설명드릴게요.</p>
+  <p class="lead">스카이차는 <b>트럭 위에 긴 팔(붐)과 작업 바구니</b>가 달린 차예요.<br>사람이 바구니에 타고 <b>건물 외벽, 높은 창문, 간판, 나무 위</b> 같은 높은 곳까지 올라가서 작업합니다.</p>
+
+  <div class="illu">
+    <svg viewBox="0 0 400 250" role="img" aria-label="스카이차가 팔을 뻗어 작업자를 건물 높은 곳으로 올려주는 그림">
+      <rect width="400" height="250" fill="#e8f1fb" rx="10"/>
+      <circle cx="355" cy="30" r="16" fill="#ffd54f"/>
+      <!-- 건물 -->
+      <rect x="255" y="28" width="125" height="192" fill="#cfd8e3"/>
+      <g fill="#9ec5ee">
+        <rect x="268" y="42" width="24" height="18"/><rect x="304" y="42" width="24" height="18"/><rect x="340" y="42" width="24" height="18"/>
+        <rect x="268" y="74" width="24" height="18"/><rect x="340" y="74" width="24" height="18"/>
+        <rect x="268" y="106" width="24" height="18"/><rect x="304" y="106" width="24" height="18"/><rect x="340" y="106" width="24" height="18"/>
+        <rect x="268" y="138" width="24" height="18"/><rect x="304" y="138" width="24" height="18"/><rect x="340" y="138" width="24" height="18"/>
+        <rect x="268" y="170" width="24" height="18"/><rect x="304" y="170" width="24" height="18"/><rect x="340" y="170" width="24" height="18"/>
+      </g>
+      <!-- 땅 -->
+      <rect y="218" width="400" height="32" fill="#9aa7b5"/>
+      <!-- 붐 -->
+      <line x1="70" y1="178" x2="232" y2="92" stroke="#1565c0" stroke-width="9" stroke-linecap="round"/>
+      <line x1="70" y1="178" x2="150" y2="136" stroke="#0b2545" stroke-width="13" stroke-linecap="round"/>
+      <!-- 트럭 -->
+      <rect x="18" y="178" width="84" height="32" rx="3" fill="#fff" stroke="#0b2545" stroke-width="2"/>
+      <path d="M102 188h22l12 12v10h-34z" fill="#fff" stroke="#0b2545" stroke-width="2"/>
+      <rect x="108" y="192" width="14" height="9" fill="#9ec5ee"/>
+      <circle cx="44" cy="212" r="10" fill="#333"/><circle cx="122" cy="212" r="10" fill="#333"/>
+      <circle cx="44" cy="212" r="4" fill="#bbb"/><circle cx="122" cy="212" r="4" fill="#bbb"/>
+      <!-- 받침대 -->
+      <g stroke="#0b2545" stroke-width="5" stroke-linecap="round">
+        <line x1="14" y1="204" x2="14" y2="224"/><line x1="130" y1="204" x2="130" y2="224"/>
+        <line x1="8" y1="226" x2="22" y2="226"/><line x1="124" y1="226" x2="138" y2="226"/>
+      </g>
+      <!-- 작업 바구니 -->
+      <rect x="222" y="62" width="48" height="30" fill="none" stroke="#0b2545" stroke-width="3"/>
+      <rect x="220" y="90" width="52" height="7" fill="#555"/>
+      <!-- 작업자 -->
+      <rect x="241" y="56" width="10" height="22" rx="3" fill="#ff7a00"/>
+      <circle cx="246" cy="48" r="6" fill="#f4c9a0"/>
+      <path d="M239 47a7 7 0 0114 0z" fill="#fff" stroke="#999"/>
+      <line x1="251" y1="64" x2="258" y2="52" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/>
+      <!-- 설명 -->
+      <g stroke="#0b2545" stroke-width="1.2" fill="none">
+        <path d="M205 22l30 30" marker-end="none"/>
+        <path d="M122 118l-8 24"/>
+        <path d="M70 244v-14"/>
+      </g>
+      <text x="150" y="18">작업 바구니(사람이 탑승)</text>
+      <text x="62" y="112">긴 팔(붐)이 쭉 올라가요</text>
+      <text x="30" y="244">받침대로 차를 단단히 고정</text>
+    </svg>
+  </div>
+
+  <div class="why">
+    <div><span class="e">⏱️</span><div><h4>빠르게 시작</h4><p>철골 구조물(비계)을 따로 세우지 않아도 바로 작업할 수 있어요.</p></div></div>
+    <div><span class="e">🎯</span><div><h4>원하는 위치까지</h4><p>팔을 움직여 창문 앞, 간판 앞 등 필요한 곳에 바로 맞춰요.</p></div></div>
+    <div><span class="e">🦺</span><div><h4>안전하게</h4><p>작업자는 안전고리를 착용하고, 차는 받침대로 고정해서 작업해요.</p></div></div>
+  </div>
+
+  <h2 style="font-size:20px;margin-bottom:14px">이렇게 작업해요</h2>
+  <ol class="steps">
+    <li><span class="e">📞</span><b>전화 상담</b><span class="d">작업 장소와 내용을 알려주세요</span></li>
+    <li><span class="e">🚚</span><b>차량 도착</b><span class="d">받침대를 펼쳐 차를 고정해요</span></li>
+    <li><span class="e">🧑‍🔧</span><b>바구니 탑승</b><span class="d">안전장비 착용 후 높은 곳으로 올라가요</span></li>
+    <li><span class="e">✅</span><b>작업 완료</b><span class="d">작업 후 안전하게 철수해요</span></li>
+  </ol>
+  <p class="tip">💡 <b>이런 분들이 많이 찾으세요:</b> 건물 외벽 청소·보수, 유리창 설치·교체, 간판·조명 작업, 높은 나무 가지치기, 건설 현장 고소 작업이 필요한 분들이에요. 어떤 작업인지 잘 모르셔도 전화로 편하게 물어보세요.</p>
+</section>
 
 <div class="bg" id="service">
   <div class="wrap" style="padding:48px 20px">
